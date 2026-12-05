@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dawnwire</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#101426">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#141830;--mute:#5d6380;--line:#e1e4ee;--acc:#3f4de0;--sun:#f2a900;--fs:17px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1020;--card:#171b33;--ink:#eceefb;--mute:#9ba1c4;--line:#262b4d;--acc:#9aa5ff}}
+:root[data-theme=dark]{--bg:#0d1020;--card:#171b33;--ink:#eceefb;--mute:#9ba1c4;--line:#262b4d;--acc:#9aa5ff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{max-width:880px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{font:700 22px Georgia,serif;display:flex;align-items:center;gap:8px;letter-spacing:-.3px}
+.logo i{width:22px;height:11px;border-radius:11px 11px 0 0;background:var(--sun);display:block}
+.bar input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 14px;font:inherit}
+.goal{font-size:13px;color:var(--mute);white-space:nowrap}
+nav,.chips{max-width:880px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+nav button,.chips button{flex:none;border:1px solid var(--line);background:none;color:var(--mute);border-radius:18px;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on,.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:880px;margin:auto;padding:14px}
+.note{font-size:13px;color:var(--mute);margin:0 0 12px}
+h2.sec{font:700 20px Georgia,serif;margin:20px 0 8px}
+.hero{display:block;background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:14px;cursor:pointer;border:1px solid var(--line)}
+.hero .img{aspect-ratio:16/9}
+.hero div.t{padding:14px}
+.hero h3{font:700 clamp(22px,4.5vw,30px)/1.2 Georgia,serif}
+.row{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row .tx{flex:1;min-width:0}
+.row h3{font:600 var(--fs)/1.3 Georgia,serif}
+.row .img{width:104px;height:78px;border-radius:10px;flex:none}
+.img{background:linear-gradient(135deg,#3f4de0,#f2a900);position:relative;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.meta{font-size:12.5px;color:var(--mute);margin-top:5px}
+.meta b{color:var(--acc);font-weight:600}
+.sn{font-size:calc(var(--fs) - 2px);color:var(--mute);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sk{height:78px;border-radius:10px;background:var(--line);margin:14px 0;animation:p 1.2s infinite alternate}
+@keyframes p{to{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+.sheet{position:fixed;inset:0;background:rgba(5,8,25,.6);z-index:10;display:none}
+.sheet.open{display:flex;align-items:flex-end;justify-content:center}
+.pane{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}
+.pane h2{font:700 calc(var(--fs) + 7px)/1.25 Georgia,serif}
+.pane p,.pane li{font-size:var(--fs);line-height:1.65}
+.pane h4{margin:14px 0 2px;font-size:14px;color:var(--acc)}
+.pane ul{padding-left:20px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.warn{font-size:12.5px;color:var(--mute);border-left:3px solid var(--sun);padding-left:10px;margin-top:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.panel label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+.panel select,.panel input[type=number]{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
+.stat{display:flex;gap:10px}.stat div{flex:1;text-align:center}.stat b{font:700 26px Georgia,serif;display:block}
+.off{background:var(--sun);color:#141830;text-align:center;font-size:13px;padding:4px;display:none}
+.rf{padding:6px 10px}body{overscroll-behavior-y:contain}.tick{max-width:880px;margin:auto;display:flex;gap:14px;overflow-x:auto;padding:0 14px 8px;font-size:12.5px;color:var(--mute);scrollbar-width:none;white-space:nowrap}.tick b{color:var(--ink)}.up{color:#1fa463}.dn{color:#e5484d}#qs{display:flex;gap:14px}.ph{position:absolute;inset:0;display:grid;place-items:center;font:700 28px Georgia,serif;color:#fff;opacity:.9}.img{background:linear-gradient(135deg,hsl(var(--h,230) 55% 36%),hsl(calc(var(--h,230) + 40) 60% 50%))}
+</style>
+</head>
+<body>
+<div class="off" id="off">You are offline. Showing saved articles.</div>
+<header>
+  <div class="bar"><div class="logo"><i></i>Dawnwire</div><input id="q" type="search" placeholder="Search news" aria-label="Search news"><span class="goal" id="goal"></span><button class="btn rf" id="rf" aria-label="Refresh">↻</button></div>
+  <nav id="tabs"></nav><div class="chips" id="sub" hidden></div><div class="tick"><span id="qs"></span><span id="stamp"></span></div>
+</header>
+<main id="main"></main>
+<div class="sheet" id="sheet"><div class="pane" id="pane"></div></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem('dw_'+k))??d}catch{return d}};
+const SV=(k,v)=>{try{localStorage.setItem('dw_'+k,JSON.stringify(v))}catch{}};
+let S=LS('set',{lang:'en',theme:'auto',size:17,goal:5,notify:false});
+let saved=LS('saved',[]),hist=LS('hist',[]),stats=LS('stats',{days:{},int:{},seen:[]}),exCache=LS('ex',{});
+const TABS=[['foryou','For You'],['brief','Daily briefing'],['telangana','Telangana'],['india','India'],['world','World'],['fin','Finance & Banking'],['tech','Technology'],['science','Science'],['health','Health'],['sports','Sports'],['entertainment','Entertainment'],['saved','Saved'],['me','Me']];
+const FIN=[['rbi','RBI, SEBI, IRDAI'],['markets','Markets'],['banking','Banking'],['insurance','Insurance'],['ipo','IPOs & funds'],['fintech','Fintech & UPI'],['deals','Deals'],['economy','Economy'],['results','Results'],['global','Global markets']];
+const FINKEYS=FIN.map(f=>f[0]), IDX={};
+const T={te:{'For You':'మీ కోసం','Daily briefing':'రోజువారీ సారాంశం','Telangana':'తెలంగాణ','India':'భారతదేశం','World':'ప్రపంచం','Finance & Banking':'ఆర్థికం & బ్యాంకింగ్','Technology':'సాంకేతికం','Science':'సైన్స్','Health':'ఆరోగ్యం','Sports':'క్రీడలు','Entertainment':'వినోదం','Saved':'సేవ్ చేసినవి','Me':'నేను','Markets':'మార్కెట్లు','Banking':'బ్యాంకింగ్','Insurance':'బీమా','IPOs & funds':'ఐపీఓలు & ఫండ్లు','Fintech & UPI':'ఫిన్‌టెక్ & యూపీఐ','Deals':'డీల్స్','Economy':'ఆర్థిక వ్యవస్థ','Results':'ఫలితాలు','Global markets':'ప్రపంచ మార్కెట్లు','Explain this story':'ఈ వార్తను వివరించు','Save for later':'తర్వాత చదవడానికి సేవ్','Remove from saved':'సేవ్ నుండి తొలగించు','Read full story':'పూర్తి వార్త చదవండి','Close':'మూసివేయి','Summary':'సారాంశం','Why it matters':'ఇది ఎందుకు ముఖ్యం','Key facts':'ముఖ్య విషయాలు','Background':'నేపథ్యం','Possible impact on money':'ఆర్థిక ప్రభావం','What could happen next (analysis, not confirmed fact)':'తర్వాత ఏమి జరగవచ్చు (విశ్లేషణ, నిర్ధారిత వాస్తవం కాదు)','Search news':'వార్తలు వెతకండి','today':'ఈరోజు','Language':'భాష','Theme':'థీమ్','Text size':'అక్షరాల పరిమాణం','Daily reading goal':'రోజువారీ చదివే లక్ష్యం','Alerts for major news':'ముఖ్య వార్తల అలర్ట్‌లు','Reading history':'చదివిన చరిత్ర','Clear history':'చరిత్ర తొలగించు','Your interests':'మీ ఆసక్తులు','day streak':'రోజుల వరుస','total read':'మొత్తం చదివినవి','Updated':'నవీకరణ','min ago':'నిమి క్రితం','h ago':'గం క్రితం','d ago':'రోజు క్రితం'},
+hi:{'For You':'आपके लिए','Daily briefing':'दैनिक ब्रीफिंग','Telangana':'तेलंगाना','India':'भारत','World':'विश्व','Finance & Banking':'वित्त और बैंकिंग','Technology':'प्रौद्योगिकी','Science':'विज्ञान','Health':'स्वास्थ्य','Sports':'खेल','Entertainment':'मनोरंजन','Saved':'सहेजे गए','Me':'मेरा','Markets':'बाज़ार','Banking':'बैंकिंग','Insurance':'बीमा','IPOs & funds':'आईपीओ और फंड','Fintech & UPI':'फिनटेक और यूपीआई','Deals':'सौदे','Economy':'अर्थव्यवस्था','Results':'नतीजे','Global markets':'वैश्विक बाज़ार','Explain this story':'इस खबर को समझाएँ','Save for later':'बाद में पढ़ने के लिए सहेजें','Remove from saved':'सहेजे हुए से हटाएँ','Read full story':'पूरी खबर पढ़ें','Close':'बंद करें','Summary':'सारांश','Why it matters':'यह क्यों मायने रखता है','Key facts':'मुख्य तथ्य','Background':'पृष्ठभूमि','Possible impact on money':'पैसों पर संभावित असर','What could happen next (analysis, not confirmed fact)':'आगे क्या हो सकता है (विश्लेषण, पुष्ट तथ्य नहीं)','Search news':'खबरें खोजें','today':'आज','Language':'भाषा','Theme':'थीम','Text size':'टेक्स्ट आकार','Daily reading goal':'दैनिक पठन लक्ष्य','Alerts for major news':'बड़ी खबरों के अलर्ट','Reading history':'पढ़ने का इतिहास','Clear history':'इतिहास साफ़ करें','Your interests':'आपकी रुचियाँ','day streak':'दिन की लगातार','total read':'कुल पढ़ी','Updated':'अपडेट','min ago':'मिनट पहले','h ago':'घंटे पहले','d ago':'दिन पहले'}};
+const u8=b=>Uint8Array.from(atob((b+'='.repeat((4-b.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const tr=k=>(T[S.lang]&&T[S.lang][k])||k;
+let tab='foryou', sub='rbi';
+
+function applyPrefs(){const r=document.documentElement;S.theme==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=S.theme;r.style.setProperty('--fs',S.size+'px');document.documentElement.lang=S.lang;SV('set',S)}
+const today=()=>new Date().toISOString().slice(0,10);
+function ago(t){const m=(Date.now()-t)/6e4;if(isNaN(m))return'';if(m<60)return Math.max(1,Math.round(m))+' '+tr('min ago');if(m<1440)return Math.round(m/60)+' '+tr('h ago');return Math.round(m/1440)+' '+tr('d ago')}
+
+/* ---------- data ---------- */
+function parse(xml,k){
+  const d=new DOMParser().parseFromString(xml,'text/xml');
+  return [...d.querySelectorAll('item')].slice(0,25).map(i=>{
+    const g=t=>i.querySelector(t)?.textContent||'';
+    let title=g('title').trim(),link=g('link').trim(),src=g('source').trim();
+    if(src&&title.endsWith(' - '+src))title=title.slice(0,-src.length-3);
+    if(!src){try{src=new URL(link).hostname.replace('www.','')}catch{}}
+    let desc=new DOMParser().parseFromString(g('description'),'text/html').body.textContent.trim();
+    if(desc.startsWith(title.slice(0,30)))desc='';
+    const img=i.getElementsByTagName('media:content')[0]?.getAttribute('url')||i.getElementsByTagName('media:thumbnail')[0]?.getAttribute('url')||i.querySelector('enclosure')?.getAttribute('url')||(g('description').match(/<img[^>]+src=["']([^"']+)/)||[])[1]||'';
+    return{id:link,title,src,desc:desc.slice(0,400),img,t:Date.parse(g('pubDate')),cat:k};
+  }).filter(a=>a.title&&a.id);
+}
+async function feed(k,q){
+  const ck='c_'+k+S.lang+(q||'');
+  try{
+    const r=await fetch(`/api/feed?k=${k}&l=${S.lang}`+(q?`&q=${encodeURIComponent(q)}`:''));
+    if(!r.ok)throw new Error(r.status);
+    const items=parse(await r.text(),k);
+    if(!items.length)throw new Error('empty');
+    SV(ck,items);return{items,cached:false};
+  }catch(e){const c=LS(ck,null);return{items:c||[],cached:true,error:!c}}
+}
+
+/* ---------- rendering ---------- */
+function card(a,hero){
+  IDX[a.id]=a;
+  const im=a.img?`<img src="${esc(a.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+  const h=[...(a.src||'N')].reduce((x,c)=>x+c.charCodeAt(0),0)*7%360,ph=`<span class="ph">${esc((a.src||'N')[0].toUpperCase())}</span>`;
+  const meta=`<div class="meta"><b>${esc(a.src)}</b> &nbsp;${ago(a.t)}${hist.includes(a.id)?' &nbsp;Read':''}</div>`;
+  if(hero)return`<article class="hero" data-id="${esc(a.id)}"><div class="img" style="--h:${h}">${im}${a.img?'':ph}</div><div class="t"><h3>${esc(a.title)}</h3>${a.desc?`<p class="sn">${esc(a.desc)}</p>`:''}${meta}</div></article>`;
+  return`<article class="row" data-id="${esc(a.id)}"><div class="tx"><h3>${esc(a.title)}</h3>${a.desc?`<p class="sn">${esc(a.desc)}</p>`:''}${meta}</div><div class="img" style="--h:${h}">${im}${a.img?'':ph}</div></article>`;
+}
+const list=(items)=>items.length?(card(items[0],true)+items.slice(1).map(a=>card(a)).join('')):'<p class="note">Nothing to show yet.</p>';
+const skel=()=>'<div class="sk"></div>'.repeat(6);
+const notes=r=>r.error?'<p class="note">Could not load news and nothing is saved yet. Check your connection and try again.</p>':r.cached?'<p class="note">Showing saved copy. Latest news will load when you are back online.</p>':'';
+
+async function show(silent){
+  const m=$('#main'),tk=++show.n;
+  $('#sub').hidden=tab!=='fin';
+  if(tab==='fin')$('#sub').innerHTML=FIN.map(f=>`<button data-sub="${f[0]}" class="${f[0]===sub?'on':''}">${tr(f[1])}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='me')return me();
+  if(tab==='saved'){m.innerHTML=saved.length?list(saved):'<p class="note">Nothing saved yet. Open any story and choose Save for later.</p>';return}
+  if(!silent)m.innerHTML=skel();
+  if(tab==='foryou'){
+    const ks=['top','india','world','business','tech','science','health'];
+    const rs=await Promise.all(ks.map(k=>feed(k)));if(tk!==show.n)return;
+    const now=Date.now();
+    let all=rs.flatMap(r=>r.items);const seen=new Set();all=all.filter(a=>!seen.has(a.id)&&seen.add(a.id));
+    all.forEach(a=>a.s=-(now-a.t)/36e5+2.5*Math.log1p(stats.int[a.cat]||0));
+    all.sort((a,b)=>b.s-a.s);
+    m.innerHTML=(rs.every(r=>r.cached)?notes(rs[0]):'')+`<p class="note">Ranked by freshness and the topics you read most.</p>`+list(all.slice(0,40));
+    return;
+  }
+  if(tab==='brief')return brief(tk);
+  if(tab==='search'){const r=await feed('search',show.q);if(tk!==show.n)return;m.innerHTML=notes(r)+`<h2 class="sec">Results for "${esc(show.q)}"</h2>`+list(r.items);return}
+  const k=tab==='fin'?sub:tab;const r=await feed(k);if(tk!==show.n)return;
+  m.innerHTML=notes(r)+(tab==='fin'?'<p class="note">Tap a story, then Explain, for a plain-language read on what it means for money.</p>':'')+list(r.items);
+}
+show.n=0;
+async function brief(tk){
+  const parts=[['top','Top India'],['world','World'],['markets','Markets & money'],['rbi','RBI, SEBI, IRDAI'],['telangana','Telangana'],['tech','Technology']];
+  const rs=await Promise.all(parts.map(p=>feed(p[0])));if(tk!==show.n)return;
+  $('#main').innerHTML=`<p class="note">${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Top three from each desk.</p>`+rs.map((r,i)=>`<h2 class="sec">${parts[i][1]}</h2>`+r.items.slice(0,3).map(a=>card(a)).join('')).join('');
+}
+function me(){
+  const d=stats.days,t=d[today()]||0;let streak=0;const x=new Date();
+  while(d[x.toISOString().slice(0,10)]>=1){streak++;x.setDate(x.getDate()-1)}
+  const top=Object.entries(stats.int).sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>`${e[0]} (${e[1]})`).join(', ')||'Read a few stories to build this.';
+  const total=Object.values(d).reduce((a,b)=>a+b,0);
+  $('#main').innerHTML=`<div class="panel stat"><div><b>${t}/${S.goal}</b>${tr('today')}</div><div><b>${streak}</b>${tr('day streak')}</div><div><b>${total}</b>${tr('total read')}</div></div>
+  <div class="panel"><b>${tr('Your interests')}</b><p class="note">${esc(top)}</p></div>
+  <div class="panel"><label>${tr('Language')}<select id="sl"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></label>
+  <label>${tr('Theme')}<select id="st"><option value="auto">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <label>${tr('Text size')}<input id="ss" type="range" min="14" max="24" value="${S.size}"></label>
+  <label>${tr('Daily reading goal')}<input id="sg" type="number" min="1" max="30" value="${S.goal}" style="width:70px"></label>
+  <label>${tr('Alerts for major news')}<input id="sn" type="checkbox" ${S.notify?'checked':''}></label>
+  <p class="note">Up to 3 alerts a day for major news (RBI decisions, big market moves, disasters), even when the app is closed.</p><p class="note" id="snm"></p></div>
+  <div class="panel"><b>${tr('Reading history')}</b>${hist.length?hist.slice(0,15).map(id=>IDX[id]?`<p class="note">${esc(IDX[id].title)}</p>`:'').join('')||'<p class="note">Open stories to see them here.</p>':'<p class="note">No history yet.</p>'}
+  <button class="btn" id="clr">${tr('Clear history')}</button></div>`;
+  $('#sl').value=S.lang;$('#st').value=S.theme;
+  $('#sl').onchange=e=>{S.lang=e.target.value;applyPrefs();buildTabs();show()}
+  $('#st').onchange=e=>{S.theme=e.target.value;applyPrefs()};
+  $('#ss').oninput=e=>{S.size=+e.target.value;applyPrefs()};
+  $('#sg').onchange=e=>{S.goal=Math.max(1,+e.target.value||5);applyPrefs();goalUI()};
+  $('#sn').onchange=async e=>{const on=e.target.checked,msg=$('#snm');try{
+    const reg=await navigator.serviceWorker.ready;
+    if(on){if(await Notification.requestPermission()!=='granted')throw new Error('Notifications are blocked. Allow them in browser settings.');
+      const k=(await (await fetch('/api/vapid')).text()).trim();if(!k)throw new Error('Alerts are not set up on the server yet.');
+      const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k)});
+      const r=await fetch('/api/subscribe',{method:'POST',body:JSON.stringify(sub.toJSON())});if(!r.ok)throw new Error('Could not register for alerts. Check the server setup.');
+      S.notify=true;msg.textContent='Alerts are on.'}
+    else{const sub=await reg.pushManager.getSubscription();if(sub){await fetch('/api/subscribe',{method:'POST',body:JSON.stringify({endpoint:sub.endpoint,remove:true})});await sub.unsubscribe()}S.notify=false;msg.textContent='Alerts are off.'}
+  }catch(x){e.target.checked=false;S.notify=false;msg.textContent=x.message}applyPrefs()};
+  $('#clr').onclick=()=>{hist=[];SV('hist',hist);me()};
+}
+
+/* ---------- article sheet ---------- */
+function openArticle(id){
+  const a=IDX[id]||saved.find(s=>s.id===id);if(!a)return;
+  if(!hist.includes(id)){hist.unshift(id);hist=hist.slice(0,200);SV('hist',hist);
+    stats.days[today()]=(stats.days[today()]||0)+1;stats.int[a.cat]=(stats.int[a.cat]||0)+1;SV('stats',stats);goalUI()}
+  const isS=saved.some(s=>s.id===id),fin=FINKEYS.includes(a.cat)||['markets','economy','business'].includes(a.cat);
+  $('#pane').innerHTML=`<div class="meta"><b>${esc(a.src)}</b> &nbsp;${ago(a.t)}</div><h2>${esc(a.title)}</h2>${a.desc?`<p style="margin-top:8px">${esc(a.desc)}</p>`:''}
+  <div class="acts"><button class="btn pri" id="ex">${tr('Explain this story')}</button><button class="btn" id="sv">${tr(isS?'Remove from saved':'Save for later')}</button><a class="btn" href="${esc(a.id)}" target="_blank" rel="noopener">${tr('Read full story')}</a><button class="btn" id="cl">${tr('Close')}</button></div><div id="exo"></div>`;
+  $('#sheet').classList.add('open');
+  $('#cl').onclick=closeSheet;
+  $('#sv').onclick=()=>{saved=isS?saved.filter(s=>s.id!==id):[a,...saved];SV('saved',saved);openArticle(id)};
+  $('#ex').onclick=()=>explain(a,fin);
+  if(exCache[id])renderEx(exCache[id],fin);
+}
+const closeSheet=()=>$('#sheet').classList.remove('open');
+async function explain(a,fin){
+  const o=$('#exo');o.innerHTML='<p class="note">Reading and explaining...</p>';
+  try{
+    const r=await fetch('/api/explain',{method:'POST',body:JSON.stringify({title:a.title,desc:a.desc,src:a.src,fin,lang:S.lang})});
+    const j=await r.json();if(j.error)throw new Error(j.error);
+    exCache[a.id]=j;const k=Object.keys(exCache);if(k.length>60)delete exCache[k[0]];SV('ex',exCache);renderEx(j,fin);
+  }catch(e){o.innerHTML=`<p class="note">${esc(navigator.onLine?e.message:'Explain needs an internet connection.')}</p>`}
+}
+function renderEx(j,fin){
+  $('#exo').innerHTML=`<h4>${tr('Summary')}</h4><p>${esc(j.summary)}</p><h4>${tr('Why it matters')}</h4><p>${esc(j.why)}</p>
+  <h4>${tr('Key facts')}</h4><ul>${(j.facts||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul><h4>${tr('Background')}</h4><p>${esc(j.background)}</p>
+  ${fin&&j.impact?`<h4>${tr('Possible impact on money')}</h4><p>${esc(j.impact)}</p>`:''}<h4>${tr('What could happen next (analysis, not confirmed fact)')}</h4><p>${esc(j.next)}</p>
+  <p class="warn">Written by AI from the headline and snippet only. Check the full story before relying on it.</p>`;
+}
+
+/* ---------- alerts, goal, boot ---------- */
+function goalUI(){const t=stats.days[today()]||0;$('#goal').textContent=`${Math.min(t,S.goal)}/${S.goal} ${tr('today')}`+(t>=S.goal?' ✓':'')}
+async function maybeNotify(items){
+  if(!S.notify||Notification.permission!=='granted')return;
+  const re=/\b(RBI|repo rate|SEBI|crash|earthquake|cyclone|breaking|Budget|war|ceasefire)\b/i;
+  const a=items.find(i=>re.test(i.title)&&!stats.seen.includes(i.id)&&Date.now()-i.t<6*36e5);if(!a)return;
+  stats.seen=[a.id,...stats.seen].slice(0,50);SV('stats',stats);
+  const reg=await navigator.serviceWorker?.ready;reg?.showNotification('Dawnwire',{body:a.title,icon:'icon.svg'});
+}
+function buildTabs(){$('#tabs').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}">${tr(t[1])}</button>`).join('');$('#q').placeholder=tr('Search news')}buildTabs();
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.tab;$('#q').value='';show()}};
+$('#sub').onclick=e=>{const b=e.target.closest('button');if(b){sub=b.dataset.sub;show()}};
+$('#main').onclick=e=>{const c=e.target.closest('[data-id]');if(c)openArticle(c.dataset.id)};
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('#q').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){tab='search';show.q=e.target.value.trim();show()}};
+const off=()=>$('#off').style.display=navigator.onLine?'none':'block';
+addEventListener('online',()=>{off();show()});addEventListener('offline',off);
+/* live markets, auto-refresh, pull-to-refresh, silent app updates */
+async function quotes(){let q=null;try{const r=await fetch('/api/quotes');if(!r.ok)throw 0;q=await r.json();if(!q.length)throw 0;SV('q',q)}catch{q=LS('q',null)}
+  $('#qs').innerHTML=(q||[]).map(x=>`<span><b>${x.n}</b> ${x.p.toLocaleString('en-IN',{maximumFractionDigits:2})} <span class="${x.c>=0?'up':'dn'}">${x.c>=0?'▲':'▼'} ${Math.abs(x.c).toFixed(2)}%</span></span>`).join('')}
+let last=Date.now();
+const stamp=()=>$('#stamp').textContent=tr('Updated')+' '+new Date(last).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+async function refresh(manual){
+  if(!manual&&(document.hidden||scrollY>200||$('#sheet').classList.contains('open')||['me','saved'].includes(tab)))return;
+  await show(true);quotes();last=Date.now();stamp();
+}
+$('#rf').onclick=()=>refresh(true);
+setInterval(()=>refresh(),15*60e3);
+setInterval(()=>{if(!document.hidden)quotes()},3*60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>10*60e3)refresh()});
+let ty=-1;addEventListener('touchstart',e=>{ty=scrollY===0?e.touches[0].clientY:-1},{passive:true});
+addEventListener('touchend',e=>{if(ty>=0&&e.changedTouches[0].clientY-ty>100)refresh(true);ty=-1},{passive:true});
+if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let rl=0;
+  navigator.serviceWorker.register('/sw.js').then(r=>setInterval(()=>r.update(),3600e3));
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=1;location.reload()}})}
+applyPrefs();goalUI();off();show().then(stamp);quotes();
+</script>
+</body>
+</html>
